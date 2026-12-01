@@ -1,0 +1,5 @@
+﻿import fs from 'fs';
+const f='D:/Campusfix-frontend-main/Campusfix-frontend-main/src/pages/user/Profile.jsx';
+let s=fs.readFileSync(f,'utf8');
+s=s.replace('  const handleProfileSave = (event) => {\n    event.preventDefault()\n    const errors = {}\n    if (profile.name.trim().length < 2) errors.name = \'Enter your full name.\'\n    if (profile.phone && profile.phone.replace(/\\D/g, \'\').length < 8) {\n      errors.phone = \'Enter a valid phone number.\'\n    }\n    setProfileErrors(errors)\n    if (Object.keys(errors).length) return\n    saveProfile({','  const handleProfileSave = async (event) => {\n    event.preventDefault()\n    const errors = {}\n    if (profile.name.trim().length < 2) errors.name = \'Enter your full name.\'\n    if (profile.phone && profile.phone.replace(/\\D/g, \'\').length < 8) {\n      errors.phone = \'Enter a valid phone number.\'\n    }\n    setProfileErrors(errors)\n    if (Object.keys(errors).length) return\n    await saveProfile({');
+fs.writeFileSync(f,s); console.log(s.includes('handleProfileSave = async'));
